@@ -22,7 +22,7 @@
 
 Supabase 是权威账本；新增、编辑、FIFO 核销、删除和 ZIP 恢复只有在云端确认成功后才刷新 SQLite 缓存。加班新增/编辑通过带重叠和余额校验的原子 RPC，编辑期间若检测到远端记录变化会要求重新打开。断网时可以查看最后一次完整缓存和导出备份，但不会把未确认写入伪装为成功。调试版包名为 `org.femkits.overbalanceflow.debug`，正式版为 `org.femkits.overbalanceflow`，两者的缓存目录完全隔离。
 
-迁移前只读基线保存在本机 `.migration-baselines/`，该目录被 Git 忽略。当前基线为 58 条记录、总加班 97.0h、余额 16.0h。不要把真实记录、Supabase key 或签名材料提交到 Git。
+迁移前只读基线保存在本机 `.migration-baselines/`，该目录被 Git 忽略。该基线是迁移时的不可变历史快照，不代表现在的记录数量或可用余额；当前数值应以 App 成功同步的云端账本为准。不要把真实记录、Supabase key 或签名材料提交到 Git。
 
 使用与 App 相同算法生成基线参数：
 
@@ -50,7 +50,7 @@ flutter run --flavor debugging \
   --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
-新增、编辑、核销和删除依赖 [Supabase 原子 RPC](docs/supabase_cloud_ledger.sql) 与 [年假升级 SQL](docs/supabase_annual_leave.sql)，必须先在 SQL Editor 审阅并人工部署；不得在客户端用多次普通请求模拟事务。部署顺序、备份兼容和本机并发测试见 [年假升级说明](docs/ANNUAL_LEAVE_UPGRADE.md)。
+新增、编辑、核销和删除依赖 [Supabase 原子 RPC](docs/supabase_cloud_ledger.sql) 与 [年假升级 SQL](docs/supabase_annual_leave.sql)，新环境必须先在 SQL Editor 审阅并人工部署；2026-10-22 的交接已记录既有生产环境完成部署，不应把它继续列为未完成任务。不得在客户端用多次普通请求模拟事务。部署顺序、备份兼容和本机并发测试见 [年假升级说明](docs/ANNUAL_LEAVE_UPGRADE.md)。
 
 正式 APK 需要创建独立 release keystore，并在 `android/key.properties` 配置；这两个文件均被 Git 忽略。
 
@@ -74,4 +74,4 @@ legacy_web/       冻结前的完整 Web PWA
 docs/             迁移与灾难恢复操作手册
 ```
 
-首版支持 Android 8.0（API 26）及以上。
+支持 Android 8.0（API 26）及以上，当前清单为 `1.0.7+8`。当前交接见 [HANDOFF.md](HANDOFF.md)，后续安排见 [PLAN.md](PLAN.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。日历与生产部署状态应按交付记录核对，不把旧快照统计当作当前账本。
