@@ -2,7 +2,7 @@ name: Supabase Keepalive
 
 on:
   schedule:
-    # 每月 1/7/13/19/25/31 日 03:00 UTC（北京时间 11:00）运行一次，
+    # 每天凌晨 3 点和下午 3 点（UTC）各跑一次
     # 任意两次保活间隔 <= 6 天，始终小于免费项目 7 天不活跃暂停窗口。
     - cron: "0 3,15 * * *"
   workflow_dispatch:
